@@ -1,0 +1,38 @@
+<section class="container">
+  <h1 class="large text-primary">Sign Up</h1>
+  <p class="lead"><i class="fas fa-user"></i> Create Your Account</p>
+
+  <div *ngIf="errorMsg" style="color:red; margin-bottom:10px">{{ errorMsg }}</div>
+
+  <form [formGroup]="registerForm" class="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <input type="text" placeholder="Full Name" formControlName="name" />
+      <div *ngIf="f.name.touched && f.name.errors?.['required']" style="color:red">Name is required</div>
+    </div>
+
+    <div class="form-group">
+      <input type="email" placeholder="Email Address" formControlName="email" />
+      <div *ngIf="f.email.touched && f.email.errors?.['required']" style="color:red">Email is required</div>
+      <div *ngIf="f.email.touched && f.email.errors?.['email']" style="color:red">Invalid email format</div>
+    </div>
+
+    <div class="form-group">
+      <input type="text" placeholder="Phone (optional)" formControlName="phone" />
+    </div>
+
+    <div class="form-group">
+      <input type="password" placeholder="Password" formControlName="password" />
+      <div *ngIf="f.password.touched && f.password.errors?.['required']" style="color:red">Password is required</div>
+      <div *ngIf="f.password.touched && f.password.errors?.['minlength']" style="color:red">Password must be at least 6 characters</div>
+    </div>
+
+    <div class="form-group">
+      <input type="password" placeholder="Confirm Password" formControlName="confirmPassword" />
+      <div *ngIf="f.confirmPassword.touched && f.confirmPassword.errors?.['required']" style="color:red">Confirm Password is required</div>
+    </div>
+
+    <input type="submit" class="btn btn-primary" value="Register" [disabled]="loading" />
+  </form>
+
+  <p class="my-1">Already have an account? <a routerLink="/auth/login">Sign In</a></p>
+</section>

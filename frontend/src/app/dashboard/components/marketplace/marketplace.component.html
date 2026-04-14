@@ -1,0 +1,33 @@
+<div class="marketplace-container">
+  <header class="dashboard-header">
+    <h2>Raw Materials Marketplace</h2>
+    <a routerLink="/dashboard" class="btn btn-light">← My Dashboard</a>
+  </header>
+
+  <div *ngIf="loading">Loading materials...</div>
+  <div *ngIf="error" style="color:red">{{ error }}</div>
+
+  <div class="materials-grid" *ngIf="!loading && materials.length > 0">
+    <div
+      class="material-card"
+      *ngFor="let m of materials"
+      (mouseenter)="loadRatings(m)"
+    >
+      <div class="material-header">
+        <h4>{{ m.name }}</h4>
+        <span class="category-badge">{{ m.category }}</span>
+      </div>
+      <p class="material-desc">{{ m.description || 'No description available.' }}</p>
+      <div class="material-rating" *ngIf="ratingsMap[m.materialId]">
+        <span *ngIf="avgScore(m.materialId) !== null">
+          ⭐ Quality Score: {{ avgScore(m.materialId) | number:'1.1-1' }} / 10
+        </span>
+        <span *ngIf="avgScore(m.materialId) === null">No ratings yet</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && materials.length === 0 && !error">
+    No materials available yet.
+  </div>
+</div>
